@@ -1,13 +1,4 @@
-.venv/
-__pycache__/
-*.pyc
-data/*.sqlite
-data/*.sqlite-*
-.DS_Store
-.vercel
-
 .vercel/
-
-.job_assistant/
-
 .env
+node_modules/
+.DS_Store

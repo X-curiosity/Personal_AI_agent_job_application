@@ -1,0 +1,93 @@
+:root {
+  --ink: #16120e;
+  --soft: #6b625a;
+  --line: #e7e0d6;
+  --paper: #faf7f2;
+  --surface: #fffdf9;
+  --accent: #b4432f;
+  --accent-soft: #f6e4df;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+p { margin: 0; }
+.sub { color: var(--soft); font-size: 15px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--surface);
+  position: sticky; top: 0; z-index: 10;
+}
+.brand { font-weight: 700; font-size: 19px; color: var(--ink); letter-spacing: -0.01em; }
+.brand:hover { text-decoration: none; }
+.ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+main { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+
+/* Onboarding */
+.onboard { padding-top: 40px; }
+.onboard h1 { margin-bottom: 10px; }
+.onboard .sub { margin-bottom: 28px; max-width: 480px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.chip.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.interests {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  padding: 12px 14px; font: inherit; font-size: 15px; margin-bottom: 18px; color: var(--ink);
+}
+.interests:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.primary {
+  background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 12px 22px;
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.hint { color: var(--soft); font-size: 13px; margin-top: 12px; }
+
+/* Results */
+.results-head { margin-bottom: 24px; }
+.results-head h1 { margin-bottom: 6px; }
+.list { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 18px 20px;
+}
+.card:hover { border-color: #d5c8b8; }
+.card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.card-title { font-size: 17px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.score { font-size: 12px; color: var(--soft); white-space: nowrap; }
+.card-meta { color: var(--soft); font-size: 13px; margin-top: 4px; }
+.card-abstract { color: var(--soft); font-size: 14px; margin-top: 10px; }
+.card-link { font-size: 13px; display: inline-block; margin-top: 10px; }
+.dir { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.dir-row { font-size: 14px; }
+.dir-row b { color: var(--ink); }
+.empty { text-align: center; color: var(--soft); padding: 40px 0; }
+
+/* Loading */
+.loading { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 80px; color: var(--soft); }
+.spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 20;
+}
+
+@media (max-width: 520px) {
+  h1 { font-size: 28px; }
+  .card-top { flex-direction: column; align-items: flex-start; gap: 2px; }
+}

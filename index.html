@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Replica — papers you can build on</title>
+  <meta name="description" content="Paper recommendations for full-stack engineering: replicate, optimize, and vary landmark work." />
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Replica</a>
+    <button id="prefs" class="ghost">Preferences</button>
+  </header>
+
+  <main id="main">
+    <!-- Onboarding -->
+    <section id="view-onboard" class="view">
+      <div class="onboard">
+        <h1>What are you into?</h1>
+        <p class="sub">Pick subjects, add a few specific interests, and we'll surface papers worth replicating.</p>
+        <div id="chips" class="chips"></div>
+        <input id="interests" class="interests" placeholder="e.g. consensus, attention, LSM-trees, CUDA kernels…" autocomplete="off">
+        <button id="go" class="primary" disabled>Recommend papers</button>
+        <p id="hint" class="hint">Select at least one subject.</p>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="view-results" class="view" hidden>
+      <div class="results-head">
+        <h1 id="results-title">Recommendations</h1>
+        <p id="results-sub" class="sub"></p>
+      </div>
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty" hidden>
+        <p>No papers matched yet.</p>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <section id="view-loading" class="view" hidden>
+      <div class="loading"><span class="spinner"></span><p>Scraping &amp; ranking papers…</p></div>
+    </section>
+  </main>
+
+  <div id="error" class="error" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
