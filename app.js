@@ -5,6 +5,8 @@ const $ = (id) => document.getElementById(id);
 const SUBJECTS = [
   "Systems", "Distributed Systems", "Databases", "Machine Learning",
   "Deep Learning", "NLP", "Compilers", "Networking", "Security",
+  "Computational Biology", "Computational Chemistry", "Computational Physics",
+  "Electronics", "Firmware Development",
 ];
 
 const PREFS_KEY = "replica-prefs";

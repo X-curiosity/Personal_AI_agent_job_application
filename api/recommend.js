@@ -15,6 +15,11 @@ const SUBJECT_QUERIES = {
   "Compilers": "cat:cs.PL",
   "Networking": "cat:cs.NI",
   "Security": "cat:cs.CR",
+  "Computational Biology": "cat:q-bio.QM OR cat:q-bio.BM",
+  "Computational Chemistry": "cat:physics.chem-ph OR cat:cond-mat.mtrl-sci",
+  "Computational Physics": "cat:physics.comp-ph OR cat:physics.sim-ph",
+  "Electronics": "cat:eess.SY OR cat:eess.SP",
+  "Firmware Development": "cat:cs.AR OR cat:cs.OS",
 };
 
 const STOPWORDS = new Set([
