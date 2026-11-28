@@ -4,43 +4,62 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Replica — papers you can build on</title>
-  <meta name="description" content="Paper recommendations for full-stack engineering: replicate, optimize, and vary landmark work." />
+  <meta name="description" content="Paper recommendations for full-stack engineering and science: replicate, optimize, and vary landmark work." />
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="/">Replica</a>
-    <button id="prefs" class="ghost">Preferences</button>
+    <pre class="ascii" aria-hidden="true">
+██████╗ ███████╗██████╗ ██╗     ██╗ ██████╗ █████╗
+██╔══██╗██╔════╝██╔══██╗██║     ██║██╔════╝██╔══██╗
+██████╔╝█████╗  ██████╔╝██║     ██║██║     ███████║
+██╔══██╗██╔══╝  ██╔═══╝ ██║     ██║██║     ██╔══██║
+██║  ██║███████╗██║     ███████╗██║╚██████╗██║  ██║
+╚═╝  ╚═╝╚══════╝╚═╝     ╚══════╝╚═╝ ╚═════╝╚═╝  ╚═╝
+    </pre>
+    <button id="prefs" class="ghost">[ preferences ]</button>
   </header>
 
   <main id="main">
     <!-- Onboarding -->
     <section id="view-onboard" class="view">
       <div class="onboard">
-        <h1>What are you into?</h1>
-        <p class="sub">Pick subjects, add a few specific interests, and we'll surface papers worth replicating.</p>
+        <h1><span class="prompt">$</span> what are you into?</h1>
+        <p class="sub">Pick subjects. Give it your GitHub (and a pasted bio / LinkedIn summary) so it builds a persona. It'll fetch papers that fit.</p>
         <div id="chips" class="chips"></div>
-        <input id="interests" class="interests" placeholder="e.g. consensus, attention, LSM-trees, CUDA kernels…" autocomplete="off">
-        <button id="go" class="primary" disabled>Recommend papers</button>
-        <p id="hint" class="hint">Select at least one subject.</p>
+
+        <label class="field">
+          <span>github username</span>
+          <input id="github" placeholder="octocat" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>bio / skills <i>(optional — LinkedIn summary, technologies…)</i></span>
+          <textarea id="bio" rows="3" placeholder="e.g. systems engineer · rust, CUDA, distributed systems"></textarea>
+        </label>
+        <label class="field">
+          <span>interests</span>
+          <input id="interests" placeholder="e.g. consensus, protein folding, attention, firmware" autocomplete="off">
+        </label>
+
+        <button id="go" class="primary" disabled>run recommendation</button>
+        <p id="hint" class="hint">select at least one subject.</p>
       </div>
     </section>
 
     <!-- Results -->
     <section id="view-results" class="view" hidden>
       <div class="results-head">
-        <h1 id="results-title">Recommendations</h1>
+        <h1><span class="prompt">$</span> recommendations</h1>
         <p id="results-sub" class="sub"></p>
+        <p id="persona-line" class="persona" hidden></p>
       </div>
       <div id="list" class="list"></div>
-      <div id="empty" class="empty" hidden>
-        <p>No papers matched yet.</p>
-      </div>
+      <div id="empty" class="empty" hidden>no papers matched yet.</div>
     </section>
 
     <!-- Loading -->
     <section id="view-loading" class="view" hidden>
-      <div class="loading"><span class="spinner"></span><p>Scraping &amp; ranking papers…</p></div>
+      <div class="loading"><span class="spinner"></span><p>fetching arXiv · crossref · pubmed … building persona … ranking</p></div>
     </section>
   </main>
 

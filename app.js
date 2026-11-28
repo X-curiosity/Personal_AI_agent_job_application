@@ -1,4 +1,4 @@
-// Replica — paper recommendations for full-stack engineering.
+// Replica — paper recommendations for full-stack engineering & science.
 
 const $ = (id) => document.getElementById(id);
 
@@ -18,12 +18,19 @@ function loadPrefs() {
     if (p && Array.isArray(p.subjects)) {
       selected = new Set(p.subjects);
       $("interests").value = p.interests || "";
+      $("github").value = p.github || "";
+      $("bio").value = p.bio || "";
     }
   } catch {}
 }
 
 function savePrefs() {
-  localStorage.setItem(PREFS_KEY, JSON.stringify({ subjects: [...selected], interests: $("interests").value }));
+  localStorage.setItem(PREFS_KEY, JSON.stringify({
+    subjects: [...selected],
+    interests: $("interests").value,
+    github: $("github").value,
+    bio: $("bio").value,
+  }));
 }
 
 function renderChips() {
@@ -35,8 +42,7 @@ function renderChips() {
     c.className = "chip" + (selected.has(s) ? " active" : "");
     c.textContent = s;
     c.addEventListener("click", () => {
-      if (selected.has(s)) selected.delete(s);
-      else selected.add(s);
+      selected.has(s) ? selected.delete(s) : selected.add(s);
       c.classList.toggle("active");
       $("go").disabled = !selected.size;
     });
@@ -59,38 +65,43 @@ function showError(msg) {
   const e = $("error");
   e.textContent = msg;
   e.hidden = false;
-  setTimeout(() => (e.hidden = true), 5000);
-}
-
-function paperCard(p) {
-  const el = document.createElement("div");
-  el.className = "card";
-  const dirs = p.directions;
-  const dirHtml = dirs
-    ? `<div class="dir">
-        ${dirs.replicate ? `<div class="dir-row"><b>Replicate</b> — ${esc(dirs.replicate)}</div>` : ""}
-        ${dirs.optimize ? `<div class="dir-row"><b>Optimize</b> — ${esc(dirs.optimize)}</div>` : ""}
-        ${dirs.vary ? `<div class="dir-row"><b>Vary</b> — ${esc(dirs.vary)}</div>` : ""}
-       </div>`
-    : "";
-  el.innerHTML = `
-    <div class="card-top">
-      <div class="card-title">${esc(p.title)}</div>
-      <span class="score">relevance ${p.score}</span>
-    </div>
-    <div class="card-meta">${esc((p.authors || []).slice(0, 4).join(", "))}${p.published ? " · " + esc(p.published.slice(0, 10)) : ""}</div>
-    <div class="card-abstract">${esc(p.summary)}</div>
-    ${dirHtml}
-    <a class="card-link" href="${esc(p.link)}" target="_blank" rel="noopener">Read the paper ↗</a>`;
-  return el;
+  setTimeout(() => (e.hidden = true), 6000);
 }
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
 
+function paperCard(p) {
+  const el = document.createElement("div");
+  el.className = "card";
+  const rel = p.relevance || 1;
+  const pct = rel * 10;
+  const tags = [
+    `<span class="tag src">${esc(p.source)}</span>`,
+    ...(p.institutions || []).map((i) => `<span class="tag inst">${esc(i)}</span>`),
+  ].join("");
+  el.innerHTML = `
+    <div class="card-head">
+      <div>
+        <div class="card-title">${esc(p.title)}</div>
+        <div class="card-meta">${esc((p.authors || []).slice(0, 3).join(", "))}${p.journal ? " · " + esc(p.journal) : ""}</div>
+      </div>
+      <div class="relevance">
+        <div class="num">${rel}/10</div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+      </div>
+    </div>
+    <div class="card-abstract">${esc(p.summary)}</div>
+    <div class="tags">${tags}</div>
+    <a class="card-link" href="${esc(p.link)}" target="_blank" rel="noopener">read the paper ↗</a>`;
+  return el;
+}
+
 async function recommend() {
   const interests = $("interests").value;
+  const github = $("github").value.trim();
+  const bio = $("bio").value;
   if (!selected.size) return;
   savePrefs();
   show("loading");
@@ -99,12 +110,21 @@ async function recommend() {
     const r = await fetch("/api/recommend", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ subjects: [...selected], interests }),
+      body: JSON.stringify({ subjects: [...selected], interests, github, bio }),
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.error || "Something went wrong");
-    $("results-title").textContent = "Recommendations";
-    $("results-sub").textContent = `${data.count} papers, ranked by BM25 against your interests.`;
+
+    $("results-title").textContent = "recommendations";
+    $("results-sub").textContent =
+      `${data.count} papers · ${(data.sources || []).join(" + ")} · ranked by BM25`;
+    const pl = $("persona-line");
+    if (data.persona && data.persona.keywords?.length) {
+      pl.hidden = false;
+      pl.textContent = `persona (${data.persona.name}): ${data.persona.keywords.slice(0, 12).join(" · ")}`;
+    } else {
+      pl.hidden = true;
+    }
     const list = $("list");
     list.textContent = "";
     for (const p of data.papers || []) list.append(paperCard(p));
@@ -118,6 +138,7 @@ async function recommend() {
 
 $("go").addEventListener("click", recommend);
 $("interests").addEventListener("keydown", (e) => { if (e.key === "Enter") recommend(); });
+$("github").addEventListener("keydown", (e) => { if (e.key === "Enter") recommend(); });
 $("prefs").addEventListener("click", showOnboarding);
 
 loadPrefs();
