@@ -237,7 +237,7 @@ module.exports = async function handler(req, res) {
     const maxScore = ranked.length ? ranked[0].score : 1;
     const final = ranked.map(({ terms, ...p }) => ({
       ...p,
-      relevance: Math.max(1, Math.min(10, Math.round((p.score / maxScore) * 10))),
+      relevance: Math.min(10, Math.round((p.score / maxScore) * 1000) / 100),
     }));
 
     res.status(200).json({

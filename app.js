@@ -75,26 +75,29 @@ function esc(s) {
 function paperCard(p) {
   const el = document.createElement("div");
   el.className = "card";
-  const rel = p.relevance || 1;
-  const pct = rel * 10;
+  const rel = p.relevance ?? 0;
+  const relText = rel.toFixed(2);
+  const pct = Math.round(rel * 10);
+  const authors = (p.authors || []).slice(0, 3).join(", ");
   const tags = [
     `<span class="tag src">${esc(p.source)}</span>`,
     ...(p.institutions || []).map((i) => `<span class="tag inst">${esc(i)}</span>`),
   ].join("");
   el.innerHTML = `
     <div class="card-head">
-      <div>
+      <div class="card-body">
         <div class="card-title">${esc(p.title)}</div>
-        <div class="card-meta">${esc((p.authors || []).slice(0, 3).join(", "))}${p.journal ? " · " + esc(p.journal) : ""}</div>
+        <div class="card-meta">${esc(authors)}${p.journal ? ` · ${esc(p.journal)}` : ""}</div>
+        <div class="card-abstract">${esc(p.summary)}</div>
+        <div class="tags">${tags}</div>
+        <a class="card-link" href="${esc(p.link)}" target="_blank" rel="noopener">read the paper ↗</a>
       </div>
       <div class="relevance">
-        <div class="num">${rel}/10</div>
+        <div class="num">${relText}<span class="out">/10</span></div>
         <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="pct">${pct}% match</div>
       </div>
-    </div>
-    <div class="card-abstract">${esc(p.summary)}</div>
-    <div class="tags">${tags}</div>
-    <a class="card-link" href="${esc(p.link)}" target="_blank" rel="noopener">read the paper ↗</a>`;
+    </div>`;
   return el;
 }
 
