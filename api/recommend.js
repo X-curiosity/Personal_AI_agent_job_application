@@ -8,20 +8,51 @@
 //   3. Ranks every fetched paper with BM25 against that persona.
 
 const SUBJECT_QUERIES = {
-  "Systems": "cat:cs.OS",
-  "Distributed Systems": "cat:cs.DC",
-  "Databases": "cat:cs.DB",
+  // AI & machine learning
   "Machine Learning": "cat:cs.LG",
   "Deep Learning": "cat:cs.LG OR cat:cs.CV",
   "NLP": "cat:cs.CL",
+  "Computer Vision": "cat:cs.CV",
+  "Reinforcement Learning": "cat:cs.LG OR cat:cs.AI",
+  "AI Agents": "cat:cs.MA OR cat:cs.AI",
+  "AI in Enterprise": "cat:cs.AI OR cat:cs.SE",
+  "AI in Codebase": "cat:cs.SE OR cat:cs.PL",
+  // systems & computer science
+  "Systems": "cat:cs.OS",
+  "Distributed Systems": "cat:cs.DC",
+  "Databases": "cat:cs.DB",
   "Compilers": "cat:cs.PL",
   "Networking": "cat:cs.NI",
   "Security": "cat:cs.CR",
+  // robotics
+  "Robotics": "cat:cs.RO",
+  "Industrial Robotics": "cat:cs.RO",
+  "Factory Automation": "cat:cs.RO OR cat:eess.SY",
+  "Ocean Robotics": "cat:cs.RO",
+  "Space Robotics": "cat:cs.RO",
+  "Autonomous Vehicles": "cat:cs.RO OR cat:cs.CV",
+  // biology
   "Computational Biology": "cat:q-bio.QM OR cat:q-bio.BM",
+  "Bioinformatics": "cat:q-bio.QM OR cat:q-bio.GN",
+  "Genomics": "cat:q-bio.GN",
+  "Neuroscience": "cat:q-bio.NC",
+  // chemistry
   "Computational Chemistry": "cat:physics.chem-ph OR cat:cond-mat.mtrl-sci",
+  "Materials Science": "cat:cond-mat.mtrl-sci",
+  "Drug Discovery": "cat:q-bio.BM OR cat:physics.chem-ph",
+  // physics
   "Computational Physics": "cat:physics.comp-ph OR cat:physics.sim-ph",
+  "Quantum Computing": "cat:quant-ph OR cat:cs.ET",
+  "Astrophysics": "cat:astro-ph",
+  // space
+  "Space Systems": "cat:astro-ph.IM OR cat:physics.space-ph",
+  "Satellite Engineering": "cat:eess.SP OR cat:astro-ph.IM",
+  "Propulsion": "cat:physics.space-ph",
+  // engineering
   "Electronics": "cat:eess.SY OR cat:eess.SP",
   "Firmware Development": "cat:cs.AR OR cat:cs.OS",
+  "Mechanical Engineering": "cat:physics.app-ph",
+  "Civil Engineering": "cat:physics.app-ph",
 };
 
 const UA = "Replica/1.0 (mailto:contact@replica.example)";
@@ -214,6 +245,10 @@ module.exports = async function handler(req, res) {
   const interests = String(body.interests || "");
   const bio = String(body.bio || "");
   const github = String(body.github || "").trim();
+  // Feedback signals: papers the user saved or acted on, so the recommender
+  // learns what they actually care about (text of each saved/built paper).
+  const saved = Array.isArray(body.saved) ? body.saved.map(String) : [];
+  const acted = Array.isArray(body.acted) ? body.acted.map(String) : [];
 
   if (!subjects.length) return res.status(400).json({ error: "Pick at least one subject." });
 
@@ -228,6 +263,9 @@ module.exports = async function handler(req, res) {
       ...tokenize(interests),
       ...tokenize(bio),
       ...(persona?.keywords || []),
+      ...saved.flatMap((s) => tokenize(s)),      // learn from what they save
+      ...acted.flatMap((a) => tokenize(a)),       // learn from what they act on
+      ...acted.flatMap((a) => tokenize(a)),       // weight "acted on" higher
     ];
 
     const docs = papers.map((p) => ({ ...p, terms: tokenize(`${p.title} ${p.summary}`) }));

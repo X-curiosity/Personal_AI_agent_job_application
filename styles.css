@@ -44,7 +44,9 @@ main { max-width: 820px; margin: 0 auto; padding: 28px 22px 80px; }
 /* Onboarding */
 .onboard h1 { margin-bottom: 10px; }
 .onboard .sub { margin-bottom: 24px; max-width: 540px; }
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+.chips { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-group-label { width: 100%; color: var(--soft); font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 2px; }
 .chip {
   border: 1px solid var(--line); background: var(--panel); color: var(--soft);
   padding: 7px 13px; font: inherit; font-size: 12.5px; cursor: pointer; border-radius: 4px;
@@ -93,6 +95,11 @@ main { max-width: 820px; margin: 0 auto; padding: 28px 22px 80px; }
 .tag.src { color: var(--blue); border-color: #1f3a55; background: #0c1620; }
 .tag.inst { color: var(--amber); border-color: #4a3c1c; background: #151005; }
 .card-link { display: inline-block; font-size: 12px; margin-top: 11px; }
+.card-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.card-actions .card-link { margin-top: 0; }
+.act-btn { border: 1px solid var(--line); background: transparent; color: var(--soft); font: inherit; font-size: 11px; padding: 3px 9px; border-radius: 3px; cursor: pointer; transition: color .12s, border-color .12s, background .12s; }
+.act-btn:hover { color: var(--green); border-color: var(--green); }
+.act-btn.on { color: var(--green); border-color: var(--green); background: #0f2314; }
 
 /* Relevance (right rail) */
 .relevance { flex: none; width: 88px; text-align: right; padding-top: 2px; }
